@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Uneven Landscape of Blood Donations and Organ Pledges in Malaysia</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vega -->
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>The Uneven Landscape of Blood Donations and Organ Pledges in Malaysia</h1>
+
+    <p class="subtitle">
+Discover patterns in <strong>blood donations</strong> and <strong>organ pledges</strong> across Malaysia.<br>
+Examine <strong>regional disparities</strong> and the <strong>intention–action gap</strong>.
+</p>
+
+    <section class="section">
+
+      <h2>Blood Donation and Organ Pledge Activity Concentrated in Urban States</h2>
+
+      <p class="section-description">
+        <strong>Blood donation</strong> and <strong>organ pledge activity</strong> is heavily concentrated in highly <strong>urbanised states</strong> such as Selangor and Kuala Lumpur, while several <strong>eastern and northern states</strong> contribute substantially less.
+      </p>
+
+      <div class="chart" style="margin-bottom: 20px;">
+        <h3>Urban States Lead in Blood Donation Participation</h3>
+        <div id="mapChart"></div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart">
+          <h3>Organ Pledge Rates Highest in Developed States</h3>
+          <div id="barChart"></div>
+        </div>
+
+        <div class="chart">
+          <h3>State Ranking Trends for Blood Donations and Organ Pledges </h3>
+          <div id="bumpChart"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Participation Trends Over Time</h2>
+
+      <p class="section-description">
+        Between 2010 and 2025, While <strong>blood donations </strong>remained <strong>relatively stable</strong>, <strong>organ pledge</strong> activity experienced <strong>sharper fluctuations</strong>  and periods of rapid growth.
+      </p>
+
+      <div class="chart-row">
+
+        <div class="chart">
+          <h3>Growth Trends of Blood Types in Malaysia’s Blood Supply</h3>
+          <div id="areaChart"></div>
+        </div>
+
+        <div class="chart">
+          <h3>Organ Pledges Grow Faster than Donations</h3>
+          <div id="dualLineChart"></div>
+        </div>
+
+      </div>
+
+      <div class="chart" style="margin-top: 15px;">
+        <h3>States Follow Different Blood Donation Trajectories</h3>
+        <div id="smallMultiples"></div>
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Gaps Between Pledge Intent and Actual Donations</h2>
+
+      <p class="section-description">
+        Although <strong>organ pledges</strong> reflect public willingness, <strong>actual blood donations</strong> remain lower in many states, showing a clear <strong>intention–action gap</strong>.
+      </p>
+
+      <div class="chart-row">
+
+        <div class="chart">
+          <h3>Largest Gaps between Pledge and Donation Gaps</h3>
+          <div id="dotChart"></div>
+          <p class="section-description">
+            Use the slider above to <strong>adjust the x-axis range</strong> for a <strong>more precise</strong> comparison of changes in both metrics.
+          </p>
+
+          
+        </div>
+
+        <div class="chart">
+          <h3>State-by-State Share of Blood Donations and Organ Pledges</h3>
+          <div id="butterflyChart"></div>
+        </div>
+
+      </div>
+
+      <div class="chart" style="margin-top: 15px;">
+        <h3>Heatmap Across States</h3>
+
+        <p class="section-description">
+          <strong>Kuala Lumpur leads by a large margin</strong> compared to all other states.
+          To better compare differences across the rest of Malaysia, use the
+          <strong>“Exclude Kuala Lumpur”</strong> option.
+        </p>
+
+        <div id="heatmapWithMargins"></div>
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Regional Inequalities in Healthcare Participation</h2>
+
+      <p class="section-description">
+        Persistent <strong>regional disparities</strong> suggest unequal <strong>access, awareness, and engagement</strong> between <strong>urban</strong> and less-developed regions.
+      </p>
+
+      <div class="chart">
+        <h3>Distribution of Blood Donation Levels Across Malaysian States </h3>
+        <div id="boxPlot"></div>
+      </div>
+
+    </section>
+
+  <footer class="footer">
+
+  <p>
+    <strong>Created & Published By:</strong>
+    Sanuli Perera |
+    FIT2179 Data Visualisation, Monash University Malaysia
+  </p>
+
+  <p>
+    <strong>Data Sources:</strong>
+    Data.gov.my, National Blood Centre Malaysia and the National Transplant Resource Centre Malaysia
+  </p>
+
+  <p>
+    <strong>Data Coverage:</strong>
+    2010–2025 |
+    <strong>Last Updated:</strong>
+    May 2026
+  </p>
+
+  <p class="footer-note">
+    Built using Vega-Lite | Intended for educational and public use purposes.
+  </p>
+
+</footer>
+
+  </div>
+
+  <script src="js/bar.js"></script>
+  <script src="js/area.js"></script>
+  <script src="js/smallMultiples.js"></script>
+  <script src="js/line.js"></script>
+  <script src="js/dot.js"></script>
+  <script src="js/butterfly.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/boxplot.js"></script>
+  <script src="js/bump.js"></script>
+  <script src="js/heatmapWithMargins.js"></script>
+
+</body>
+</html>
